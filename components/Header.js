@@ -129,7 +129,50 @@ export default function Header({ active = 'home' }) {
     <header className="site-header">
       <div className="nav-wrap">
         <Link className="logo" href="/" aria-label="Vibe Buzz home">
-          <span className="logo-mark" aria-hidden="true"><i /><i /><i /></span>
+          <span className="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect width="24" height="24" rx="5" fill="#111126"/>
+              <circle cx="9" cy="9" r="3" fill="url(#lg1)"/>
+              <circle cx="12" cy="9" r="3" fill="url(#lg2)"/>
+              <circle cx="15" cy="9" r="3" fill="#facc15"/>
+              <circle cx="9" cy="12" r="3" fill="url(#lg4)"/>
+              <circle cx="12" cy="12" r="3" fill="url(#lg5)"/>
+              <circle cx="15" cy="12" r="3" fill="#22d3ee"/>
+              <circle cx="9" cy="15" r="3" fill="url(#lg7)"/>
+              <circle cx="12" cy="15" r="3" fill="url(#lg8)"/>
+              <circle cx="15" cy="15" r="3" fill="url(#lg9)"/>
+              <defs>
+                <radialGradient id="lg1" cx="9" cy="9" r="3">
+                  <stop offset="0%" stop-color="#ec4899"/>
+                  <stop offset="100%" stop-color="#a855f7"/>
+                </radialGradient>
+                <radialGradient id="lg2" cx="12" cy="9" r="3">
+                  <stop offset="0%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#fb923c"/>
+                </radialGradient>
+                <radialGradient id="lg4" cx="9" cy="12" r="3">
+                  <stop offset="0%" stop-color="#db2777"/>
+                  <stop offset="100%" stop-color="#be185d"/>
+                </radialGradient>
+                <radialGradient id="lg5" cx="12" cy="12" r="3">
+                  <stop offset="0%" stop-color="#fdba74"/>
+                  <stop offset="100%" stop-color="#fb923c"/>
+                </radialGradient>
+                <radialGradient id="lg7" cx="9" cy="15" r="3">
+                  <stop offset="0%" stop-color="#a855f7"/>
+                  <stop offset="100%" stop-color="#9333ea"/>
+                </radialGradient>
+                <radialGradient id="lg8" cx="12" cy="15" r="3">
+                  <stop offset="0%" stop-color="#8b5cf6"/>
+                  <stop offset="100%" stop-color="#7c3aed"/>
+                </radialGradient>
+                <radialGradient id="lg9" cx="15" cy="15" r="3">
+                  <stop offset="0%" stop-color="#22d3ee"/>
+                  <stop offset="100%" stop-color="#06b6d4"/>
+                </radialGradient>
+              </defs>
+            </svg>
+          </span>
           <span className="logo-text">VIBE<span>BUZZ</span></span>
         </Link>
 

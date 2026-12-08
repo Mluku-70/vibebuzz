@@ -1,12 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#ec4899"/>
-      <stop offset="1" stop-color="#a855f7"/>
-    </linearGradient>
+    <radialGradient id="gg1" cx="24" cy="24" r="8">
+      <stop offset="0%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </radialGradient>
+    <radialGradient id="gg2" cx="32" cy="24" r="8">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </radialGradient>
+    <radialGradient id="gg3" cx="40" cy="24" r="8">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#fde047"/>
+    </radialGradient>
+    <radialGradient id="gg4" cx="24" cy="32" r="8">
+      <stop offset="0%" stop-color="#db2777"/>
+      <stop offset="100%" stop-color="#be185d"/>
+    </radialGradient>
+    <radialGradient id="gg5" cx="32" cy="32" r="8">
+      <stop offset="0%" stop-color="#fdba74"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </radialGradient>
+    <radialGradient id="gg6" cx="40" cy="32" r="8">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#67e8f9"/>
+    </radialGradient>
+    <radialGradient id="gg7" cx="24" cy="40" r="8">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#9333ea"/>
+    </radialGradient>
+    <radialGradient id="gg8" cx="32" cy="40" r="8">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </radialGradient>
+    <radialGradient id="gg9" cx="40" cy="40" r="8">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </radialGradient>
+    <radialGradient id="dotg" cx="32" cy="16" r="2">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </radialGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#111126"/>
-  <rect x="15" y="30" width="8" height="19" rx="4" fill="#22d3ee"/>
-  <rect x="28" y="14" width="8" height="35" rx="4" fill="url(#g)"/>
-  <rect x="41" y="23" width="8" height="26" rx="4" fill="#facc15"/>
+  <rect width="64" height="64" rx="12" fill="#111126"/>
+  <circle cx="24" cy="24" r="8" fill="url(#gg1)"/>
+  <circle cx="32" cy="24" r="8" fill="url(#gg2)"/>
+  <circle cx="40" cy="24" r="8" fill="url(#gg3)"/>
+  <circle cx="24" cy="32" r="8" fill="url(#gg4)"/>
+  <circle cx="32" cy="32" r="8" fill="url(#gg5)"/>
+  <circle cx="40" cy="32" r="8" fill="url(#gg6)"/>
+  <circle cx="24" cy="40" r="8" fill="url(#gg7)"/>
+  <circle cx="32" cy="40" r="8" fill="url(#gg8)"/>
+  <circle cx="40" cy="40" r="8" fill="url(#gg9)"/>
+  <circle cx="18" cy="28" r="2" fill="url(#dotg)"/>
+  <circle cx="46" cy="28" r="2" fill="url(#dotg)"/>
+  <circle cx="32" cy="16" r="2" fill="url(#dotg)"/>
 </svg>

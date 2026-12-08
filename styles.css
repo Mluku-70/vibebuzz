@@ -69,12 +69,8 @@ section[id] { scroll-margin-top: 96px; }
   gap: 28px;
 }
 .logo { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; }
-.logo-mark { display: flex; align-items: flex-end; gap: 3px; height: 24px; }
-.logo-mark i { width: 5px; border-radius: 4px; background: var(--pink); animation: bounce 1.3s ease-in-out infinite; }
-.logo-mark i:nth-child(1) { height: 13px; }
-.logo-mark i:nth-child(2) { height: 23px; background: var(--purple); animation-delay: .15s; }
-.logo-mark i:nth-child(3) { height: 17px; background: var(--cyan); animation-delay: .3s; }
-@keyframes bounce { 50% { transform: scaleY(.62); } }
+.logo-mark { width: 24px; height: 24px; display: grid; place-items: center; }
+.logo-mark svg { width: 100%; height: 100%; display: block; }
 .logo-text { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -.05em; }
 .logo-text span { color: var(--pink); }
 .main-nav { display: flex; gap: 5px; margin-left: auto; }
