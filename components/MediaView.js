@@ -15,12 +15,38 @@ export default function MediaView({ item, related }) {
   const [activePhoto, setActivePhoto] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [shareUrl, setShareUrl] = useState('');
+  const [audioAvailable, setAudioAvailable] = useState(null);
   const closeRef = useRef(null);
   const lastFocusRef = useRef(null);
+  const videoRef = useRef(null);
 
   useEffect(() => {
     setShareUrl(window.location.href);
   }, []);
+
+  useEffect(() => {
+    if (!isVideo || !videoRef.current) return;
+
+    const video = videoRef.current;
+
+    function checkAudio() {
+      // Wait for metadata to load so we can inspect audio tracks
+      const check = () => {
+        if (video.videoWidth > 0 || video.readyState >= 1) {
+          // Check if there are any audio tracks
+          const hasAudio =
+            video.mozHasAudio !== false &&
+            (video.audioTracks?.length > 0 || !video.muted);
+          setAudioAvailable(hasAudio);
+        } else {
+          requestAnimationFrame(check);
+        }
+      };
+      check();
+    }
+
+    checkAudio();
+  }, [isVideo]);
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -101,11 +127,32 @@ export default function MediaView({ item, related }) {
         {isVideo ? (
           <>
             <div className="video-shell">
-              <video id="mediaVideo" controls playsInline preload="metadata" poster={item.thumb}>
+              <video
+                ref={videoRef}
+                id="mediaVideo"
+                controls
+                playsInline
+                preload="metadata"
+                poster={item.thumb}
+                onError={event => {
+                  const error = event.target.error;
+                  if (error) {
+                    showToast(
+                      'Video could not load. ' +
+                        (error.message || 'Check your connection and try again.')
+                    );
+                  }
+                }}
+              >
                 <source src={item.src} type="video/mp4" />
                 Your browser does not support video playback.
               </video>
               <span className="video-sound" aria-hidden="true">🔊</span>
+              {audioAvailable === false && (
+                <span className="video-sound-off" aria-label="No audio">
+                  Sound not available
+                </span>
+              )}
             </div>
             <div className="media-body">
               <p>{item.description}</p>

@@ -463,6 +463,12 @@ section[id] { scroll-margin-top: 96px; }
   background: rgba(17, 17, 38, .82); color: #fcfcfc; font-size: 13px; font-weight: 700;
   backdrop-filter: blur(6px); border: 1px solid color-mix(in srgb, #facc15 40%, transparent);
 }
+.video-sound-off {
+  position: absolute; bottom: 12px; right: 14px;
+  padding: 6px 10px; border-radius: 7px;
+  background: rgba(17, 17, 38, .82); color: #facc15; font-size: 12px; font-weight: 700;
+  backdrop-filter: blur(6px); border: 1px solid color-mix(in srgb, #facc15 60%, transparent);
+}
 .media-body { max-width: 720px; margin: 28px auto 0; }
 .media-body p {
   font-size: 16.5px; line-height: 1.85; margin: 0 0 18px;
