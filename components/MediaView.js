@@ -105,6 +105,7 @@ export default function MediaView({ item, related }) {
                 <source src={item.src} type="video/mp4" />
                 Your browser does not support video playback.
               </video>
+              <span className="video-sound" aria-hidden="true">🔊</span>
             </div>
             <div className="media-body">
               <p>{item.description}</p>
