@@ -1,0 +1,20 @@
+{
+  "name": "vibe-buzz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vibe Buzz — feel the vibe know the buzz. A Next.js entertainment site.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "^15.5.29",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "engines": {
+    "node": ">=18.18"
+  }
+}

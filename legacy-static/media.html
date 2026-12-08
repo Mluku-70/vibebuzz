@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111126" />
+  <title>Videos & pictures — Vibe Buzz</title>
+  <meta name="description" content="Watch the videos and browse the picture galleries buzzing on Vibe Buzz — feel the vibe know the buzz." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Vibe Buzz" />
+  <meta property="og:title" content="Videos & pictures — Vibe Buzz" />
+  <meta property="og:description" content="Feel the vibe know the buzz." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1400&q=80" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="accent.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mediaRoot">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="logo" href="index.html" aria-label="Vibe Buzz home">
+        <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="logo-text">VIBE<span>BUZZ</span></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="stories.html?category=music">Music</a>
+        <a href="stories.html?category=movies">Movies & TV</a>
+        <a href="stories.html?category=celebrity">Celebrity</a>
+        <a href="stories.html?category=culture">Culture</a>
+        <a href="index.html#media" class="active">Watch</a>
+        <a href="stories.html">All stories</a>
+        <a href="index.html#newsletter">Events</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg>
+        </button>
+        <a class="subscribe-btn" href="index.html#newsletter">Subscribe</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="mediaRoot" class="wrap media-page"></main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="logo footer-logo" href="index.html"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="logo-text">VIBE<span>BUZZ</span></span></a>
+        <p>Feel the vibe know the buzz.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#media">Videos & pictures</a>
+        <a href="stories.html">All stories</a>
+        <a href="stories.html?category=music">Music</a>
+        <a href="stories.html?category=movies">Movies & TV</a>
+        <a href="stories.html?category=culture">Culture</a>
+      </nav>
+      <p class="copyright">© 2026 Vibe Buzz. Made for the curious.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="media.js"></script>
+  <script src="media-page.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>
