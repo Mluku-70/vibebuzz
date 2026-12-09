@@ -16,6 +16,7 @@ export default function MediaView({ item, related }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [shareUrl, setShareUrl] = useState('');
   const [audioAvailable, setAudioAvailable] = useState(null);
+  const [audioError, setAudioError] = useState(null);
   const closeRef = useRef(null);
   const lastFocusRef = useRef(null);
   const videoRef = useRef(null);
@@ -29,15 +30,45 @@ export default function MediaView({ item, related }) {
 
     const video = videoRef.current;
 
+    function handleError(event) {
+      const error = event.target.error;
+      if (!error) return;
+
+      let message = 'Video could not play.';
+      switch (error.code) {
+        case 1: // MEDIA_ERR_ABORTED
+          message = 'Video loading was aborted.';
+          break;
+        case 2: // MEDIA_ERR_NETWORK
+          message = 'A network error occurred while loading the video.';
+          break;
+        case 3: // MEDIA_ERR_DECODE
+          message = 'The video could not be decoded.';
+          break;
+        case 4: // MEDIA_ERR_SRC_NOT_SUPPORTED
+          message = 'This video format is not supported.';
+          break;
+        default:
+          message = error.message || 'Video could not play.';
+      }
+
+      if (/audio|device|sound|muted/i.test(message || '')) {
+        setAudioError('No audio device is installed on this computer. The video will play without sound.');
+        setAudioAvailable(false);
+        try { video.muted = true; } catch {}
+      } else {
+        showToast(message);
+      }
+    }
+
+    video.addEventListener('error', handleError);
+
     function checkAudio() {
-      // Wait for metadata to load so we can inspect audio tracks
       const check = () => {
         if (video.videoWidth > 0 || video.readyState >= 1) {
-          // Check if there are any audio tracks
-          const hasAudio =
-            video.mozHasAudio !== false &&
-            (video.audioTracks?.length > 0 || !video.muted);
-          setAudioAvailable(hasAudio);
+          const hasAudioTracks = video.audioTracks?.length > 0;
+          const isMuted = video.muted;
+          setAudioAvailable(hasAudioTracks && !isMuted);
         } else {
           requestAnimationFrame(check);
         }
@@ -46,7 +77,24 @@ export default function MediaView({ item, related }) {
     }
 
     checkAudio();
+
+    return () => {
+      video.removeEventListener('error', handleError);
+    };
   }, [isVideo]);
+
+  function tryUnmute() {
+    if (!isVideo || !videoRef.current) return;
+    const video = videoRef.current;
+    try {
+      video.muted = false;
+      setAudioAvailable(true);
+      setAudioError(null);
+    } catch {
+      setAudioAvailable(false);
+      setAudioError('No audio device is installed on this computer. The video will play without sound.');
+    }
+  }
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -134,13 +182,21 @@ export default function MediaView({ item, related }) {
                 playsInline
                 preload="metadata"
                 poster={item.thumb}
+                muted={audioAvailable === null || audioAvailable === false}
                 onError={event => {
                   const error = event.target.error;
-                  if (error) {
-                    showToast(
-                      'Video could not load. ' +
-                        (error.message || 'Check your connection and try again.')
-                    );
+                  if (!error) return;
+                  let message = error.message || 'Video could not play.';
+                  if (/audio|device|sound|muted/i.test(message)) {
+                    setAudioError('No audio device is installed on this computer. The video will play without sound.');
+                    setAudioAvailable(false);
+                  } else {
+                    showToast(message);
+                  }
+                }}
+                onPlay={() => {
+                  if (audioAvailable === null) {
+                    tryUnmute();
                   }
                 }}
               >
@@ -148,9 +204,14 @@ export default function MediaView({ item, related }) {
                 Your browser does not support video playback.
               </video>
               <span className="video-sound" aria-hidden="true">🔊</span>
-              {audioAvailable === false && (
-                <span className="video-sound-off" aria-label="No audio">
+              {audioError && (
+                <span className="video-sound-off" aria-label="No audio" title={audioError}>
                   Sound not available
+                </span>
+              )}
+              {audioAvailable === null && (
+                <span className="video-sound-off" aria-label="Checking audio">
+                  Checking sound…
                 </span>
               )}
             </div>
